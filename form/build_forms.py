@@ -120,7 +120,7 @@ SURVEY = [
 CHOICES = (
     [c("yesno", 1, "Yes", "Yee", "Oui"), c("yesno", 0, "No", "Nedda", "Non")]
     + [c("enumerators", e, f"Enumerator {e}", f"Omubuuzi {e}", f"Enquêteur {e}") for e in range(101, 109)]
-    + [c("contact", 1, "Respondent available", "Omuddamu weali", "Répondant disponible"),
+    + [c("contact", 1, "Respondent available", "Addamu wali", "Répondant disponible"),
        c("contact", 4, "Nobody at home", "Tewali muntu waka", "Personne à la maison"),
        c("contact", 5, "Respondent not available", "Omuddamu taliiwo", "Répondant indisponible"),
        c("contact", 6, "Dwelling vacant or not found", "Ennyumba nkalu oba tezuuliddwa",

@@ -1,0 +1,24 @@
+Field name,Total duration (seconds),First appeared (seconds into survey)
+enum_id,81,0
+hhid,34,81
+confirm_hh,34,115
+contact,103,149
+consent,28,252
+interview/resp_age,82,280
+interview/hhsize,53,362
+interview/roster[1]/member_name,90,415
+interview/roster[1]/member_sex,88,505
+interview/roster[1]/member_age,103,593
+interview/roster[1]/member_rel,99,696
+interview/roster[2]/member_name,95,795
+interview/roster[2]/member_sex,108,890
+interview/roster[2]/member_age,107,998
+interview/roster[2]/member_rel,30,1105
+interview/n_children_u5,110,1135
+interview/n_nets,30,1245
+interview/nets_slept,34,1275
+interview/vht_visit,108,1309
+interview/roof,34,1417
+interview/gps,99,1451
+interview/interview_done,54,1550
+comments,89,1604

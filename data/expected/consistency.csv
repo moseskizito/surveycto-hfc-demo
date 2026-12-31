@@ -1,0 +1,8 @@
+key,hhid,enum_id,check
+uuid:5c7eab41-69c5-4231-b551-dffbd595c2ee,1588,105,nets_slept_gt_hhsize
+uuid:46550917-9da3-4ae0-bb23-94ad2e5cbf60,1979,108,nets_slept_gt_hhsize
+uuid:219e042d-0c95-442d-9091-ae759959ab98,1374,103,not_exactly_one_head
+uuid:29060cc5-995a-44d8-bc35-03910d42fdcc,1973,108,not_exactly_one_head
+uuid:59ce561d-c757-4272-8b46-e5cd40454d99,1219,102,u5_count_differs_from_roster
+uuid:08edee87-9a63-43ae-984c-a618a1b2f31e,1479,104,u5_count_differs_from_roster
+uuid:577826db-0036-408c-8171-bf1407388a50,1695,106,u5_count_differs_from_roster

@@ -1,0 +1,4 @@
+key,hhid,enum_id,value,variable
+uuid:89b95252-3aa6-4f8b-890a-2950716d2fef,1044,101,22.0,hhsize
+uuid:ccc5c591-5d27-47cf-9479-f87613a9b230,1646,106,18.0,n_nets
+uuid:6874aa72-6b79-4edc-8305-b336a5513c39,1528,105,104.0,resp_age

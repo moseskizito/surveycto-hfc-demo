@@ -1,0 +1,142 @@
+check,hhid,key,what
+duplicates,1171,uuid:6ad965f5-d51c-440c-a139-08b2b42a30ed,household submitted twice
+duplicates,1171,uuid:2b1c0e9d-f377-4e85-a096-9bfa2fdbdd6a,household submitted twice
+duplicates,1567,uuid:719301ca-6388-47f2-860c-ab70097e6cf2,household submitted twice
+duplicates,1567,uuid:b0d74db2-c70d-4f8f-9a25-fe068efdf7c3,household submitted twice
+duplicates,1115,uuid:4d8f703e-a18b-458f-abb7-00c89c828bc1,household submitted twice
+duplicates,1115,uuid:35aeae2d-7f3c-4dce-8ca6-204a484b579b,household submitted twice
+not_in_sample,1743,uuid:06caad1d-945f-4ce8-9bbf-350c61958349,household ID not in the sample list
+not_in_sample,1627,uuid:d335bd03-38ee-4f64-bebb-f087c30cd0e7,household ID not in the sample list
+durations,1765,uuid:0a25c1b8-ba3c-4642-bb18-9625aa2e22f0,too short (fast enumerator)
+textaudit,1765,uuid:0a25c1b8-ba3c-4642-bb18-9625aa2e22f0,consent read in under 3 seconds
+durations,1767,uuid:577c3f47-766b-432b-8a2b-f86de76e4392,too short (fast enumerator)
+textaudit,1767,uuid:577c3f47-766b-432b-8a2b-f86de76e4392,consent read in under 3 seconds
+durations,1768,uuid:3eef5f54-ec8f-4ffd-bdd3-263558267362,too short (fast enumerator)
+textaudit,1768,uuid:3eef5f54-ec8f-4ffd-bdd3-263558267362,consent read in under 3 seconds
+durations,1770,uuid:9693ef93-c980-4354-9434-a6983a5f0477,too short (fast enumerator)
+textaudit,1770,uuid:9693ef93-c980-4354-9434-a6983a5f0477,consent read in under 3 seconds
+durations,1773,uuid:17ef030b-4667-49d8-8e51-174782b7033a,too short (fast enumerator)
+textaudit,1773,uuid:17ef030b-4667-49d8-8e51-174782b7033a,consent read in under 3 seconds
+durations,1776,uuid:05ddfd99-970d-4ae4-afc5-57681b3c9d90,too short (fast enumerator)
+textaudit,1776,uuid:05ddfd99-970d-4ae4-afc5-57681b3c9d90,consent read in under 3 seconds
+durations,1777,uuid:e13f91b3-aabf-4e8a-b2a5-e395a9c2b55e,too short (fast enumerator)
+textaudit,1777,uuid:e13f91b3-aabf-4e8a-b2a5-e395a9c2b55e,consent read in under 3 seconds
+durations,1778,uuid:a5d945ba-037b-4c87-9d7b-47610e44cfe7,too short (fast enumerator)
+textaudit,1778,uuid:a5d945ba-037b-4c87-9d7b-47610e44cfe7,consent read in under 3 seconds
+durations,1779,uuid:b4e6b9bb-9abb-4cb1-949e-2a861400b694,too short (fast enumerator)
+textaudit,1779,uuid:b4e6b9bb-9abb-4cb1-949e-2a861400b694,consent read in under 3 seconds
+durations,1781,uuid:f706f68c-e9df-4efe-9dc1-26651a282517,too short (fast enumerator)
+textaudit,1781,uuid:f706f68c-e9df-4efe-9dc1-26651a282517,consent read in under 3 seconds
+durations,1782,uuid:fb2d2601-8646-4b66-84d2-7778811c1b20,too short (fast enumerator)
+textaudit,1782,uuid:fb2d2601-8646-4b66-84d2-7778811c1b20,consent read in under 3 seconds
+durations,1787,uuid:856c6303-c318-4c15-bada-d375c5de9c20,too short (fast enumerator)
+textaudit,1787,uuid:856c6303-c318-4c15-bada-d375c5de9c20,consent read in under 3 seconds
+durations,1789,uuid:22061f28-397c-425e-8ffe-4e74d9da3eae,too short (fast enumerator)
+textaudit,1789,uuid:22061f28-397c-425e-8ffe-4e74d9da3eae,consent read in under 3 seconds
+durations,1792,uuid:0e368c2a-6ecf-49b0-af72-e2edc3475a8d,too short (fast enumerator)
+textaudit,1792,uuid:0e368c2a-6ecf-49b0-af72-e2edc3475a8d,consent read in under 3 seconds
+durations,1795,uuid:925125f5-186d-40b1-8ac3-d46e12a450a2,too short (fast enumerator)
+textaudit,1795,uuid:925125f5-186d-40b1-8ac3-d46e12a450a2,consent read in under 3 seconds
+durations,1796,uuid:b3b869e6-0a32-4714-8873-9f50179c2837,too short (fast enumerator)
+textaudit,1796,uuid:b3b869e6-0a32-4714-8873-9f50179c2837,consent read in under 3 seconds
+durations,1800,uuid:5e0bb2db-79af-4a76-b833-8450c9fb5738,too short (fast enumerator)
+textaudit,1800,uuid:5e0bb2db-79af-4a76-b833-8450c9fb5738,consent read in under 3 seconds
+durations,1803,uuid:a5fed168-cc2a-4f74-98a6-4d3e8797c92f,too short (fast enumerator)
+textaudit,1803,uuid:a5fed168-cc2a-4f74-98a6-4d3e8797c92f,consent read in under 3 seconds
+durations,1805,uuid:57fdf5df-b1bf-41ec-847c-c4025b54fcc8,too short (fast enumerator)
+textaudit,1805,uuid:57fdf5df-b1bf-41ec-847c-c4025b54fcc8,consent read in under 3 seconds
+durations,1806,uuid:2884b19a-3ed9-43a5-89ee-90497814dc6d,too short (fast enumerator)
+textaudit,1806,uuid:2884b19a-3ed9-43a5-89ee-90497814dc6d,consent read in under 3 seconds
+durations,1807,uuid:522c48ae-d67e-4744-a950-9eb5dfed9a5b,too short (fast enumerator)
+textaudit,1807,uuid:522c48ae-d67e-4744-a950-9eb5dfed9a5b,consent read in under 3 seconds
+durations,1808,uuid:4e8f57b0-1bc9-4b15-a281-583f0d0e3536,too short (fast enumerator)
+textaudit,1808,uuid:4e8f57b0-1bc9-4b15-a281-583f0d0e3536,consent read in under 3 seconds
+durations,1812,uuid:5252c08f-6579-4a5e-b1dd-c51a64bf95ea,too short (fast enumerator)
+textaudit,1812,uuid:5252c08f-6579-4a5e-b1dd-c51a64bf95ea,consent read in under 3 seconds
+durations,1813,uuid:cfb65892-1d7f-4f31-980a-9e37882fc75d,too short (fast enumerator)
+textaudit,1813,uuid:cfb65892-1d7f-4f31-980a-9e37882fc75d,consent read in under 3 seconds
+durations,1815,uuid:6007bda8-0cac-4072-9b16-8a71dacd81b5,too short (fast enumerator)
+textaudit,1815,uuid:6007bda8-0cac-4072-9b16-8a71dacd81b5,consent read in under 3 seconds
+durations,1818,uuid:54fcf0fd-ab3d-451a-9bf5-ff63c3a483fe,too short (fast enumerator)
+textaudit,1818,uuid:54fcf0fd-ab3d-451a-9bf5-ff63c3a483fe,consent read in under 3 seconds
+durations,1819,uuid:74c0dd61-d570-400e-9d4d-6d7f98df3cfa,too short (fast enumerator)
+textaudit,1819,uuid:74c0dd61-d570-400e-9d4d-6d7f98df3cfa,consent read in under 3 seconds
+durations,1822,uuid:a7d089b0-4179-402d-ad47-589e196465a1,too short (fast enumerator)
+textaudit,1822,uuid:a7d089b0-4179-402d-ad47-589e196465a1,consent read in under 3 seconds
+durations,1825,uuid:c2cde72b-fb61-46ce-9b7a-f268805fc7fb,too short (fast enumerator)
+textaudit,1825,uuid:c2cde72b-fb61-46ce-9b7a-f268805fc7fb,consent read in under 3 seconds
+durations,1826,uuid:12ee4455-4b3a-4e0f-bc4a-7fbe511121ba,too short (fast enumerator)
+textaudit,1826,uuid:12ee4455-4b3a-4e0f-bc4a-7fbe511121ba,consent read in under 3 seconds
+durations,1828,uuid:b0f73644-fe0e-474f-8d6e-d9c90aad9d6e,too short (fast enumerator)
+textaudit,1828,uuid:b0f73644-fe0e-474f-8d6e-d9c90aad9d6e,consent read in under 3 seconds
+durations,1830,uuid:5f810119-2a5a-482f-bbe6-63983df078bc,too short (fast enumerator)
+textaudit,1830,uuid:5f810119-2a5a-482f-bbe6-63983df078bc,consent read in under 3 seconds
+durations,1833,uuid:97d11da0-aa23-482d-b36b-3f23d7b8fcc9,too short (fast enumerator)
+textaudit,1833,uuid:97d11da0-aa23-482d-b36b-3f23d7b8fcc9,consent read in under 3 seconds
+durations,1835,uuid:620fe782-486a-4e5f-a17f-65515d74af0a,too short (fast enumerator)
+textaudit,1835,uuid:620fe782-486a-4e5f-a17f-65515d74af0a,consent read in under 3 seconds
+durations,1836,uuid:3f517b60-a0bb-4fe3-9f0c-1d4befa93949,too short (fast enumerator)
+textaudit,1836,uuid:3f517b60-a0bb-4fe3-9f0c-1d4befa93949,consent read in under 3 seconds
+durations,1837,uuid:591d2c57-75ce-45c3-bd0b-9d5ace975bed,too short (fast enumerator)
+textaudit,1837,uuid:591d2c57-75ce-45c3-bd0b-9d5ace975bed,consent read in under 3 seconds
+durations,1838,uuid:659bfebb-f5bc-4183-9064-d21d29d39838,too short (fast enumerator)
+textaudit,1838,uuid:659bfebb-f5bc-4183-9064-d21d29d39838,consent read in under 3 seconds
+durations,1840,uuid:a2e16787-3665-489b-8468-a86c7a7ad80c,too short (fast enumerator)
+textaudit,1840,uuid:a2e16787-3665-489b-8468-a86c7a7ad80c,consent read in under 3 seconds
+durations,1841,uuid:ea139c8b-a033-4412-846e-6c8c8188108b,too short (fast enumerator)
+textaudit,1841,uuid:ea139c8b-a033-4412-846e-6c8c8188108b,consent read in under 3 seconds
+durations,1843,uuid:ea1d3f9f-8b5f-4715-8e1b-e849a9d9f7ed,too short (fast enumerator)
+textaudit,1843,uuid:ea1d3f9f-8b5f-4715-8e1b-e849a9d9f7ed,consent read in under 3 seconds
+durations,1846,uuid:6ed2bde5-3301-488e-81b1-04f60c0a29f5,too short (fast enumerator)
+textaudit,1846,uuid:6ed2bde5-3301-488e-81b1-04f60c0a29f5,consent read in under 3 seconds
+durations,1847,uuid:dabb0995-b9ed-4a50-8e2b-2d2de238df64,too short (fast enumerator)
+textaudit,1847,uuid:dabb0995-b9ed-4a50-8e2b-2d2de238df64,consent read in under 3 seconds
+durations,1850,uuid:cfd7f8ca-3ffa-4144-bbeb-2d171e90243b,too short (fast enumerator)
+textaudit,1850,uuid:cfd7f8ca-3ffa-4144-bbeb-2d171e90243b,consent read in under 3 seconds
+durations,1853,uuid:7eea30f3-78eb-4bc3-b1ea-a8a091b81b13,too short (fast enumerator)
+textaudit,1853,uuid:7eea30f3-78eb-4bc3-b1ea-a8a091b81b13,consent read in under 3 seconds
+durations,1854,uuid:8a38bde8-4e42-4528-b82f-9cde9b773d8b,too short (fast enumerator)
+textaudit,1854,uuid:8a38bde8-4e42-4528-b82f-9cde9b773d8b,consent read in under 3 seconds
+durations,1857,uuid:6eaaccab-e490-4c64-844e-f4f09d5edd60,too short (fast enumerator)
+textaudit,1857,uuid:6eaaccab-e490-4c64-844e-f4f09d5edd60,consent read in under 3 seconds
+durations,1858,uuid:038b393f-b6d7-4be4-aa8e-b591a9e0bc47,too short (fast enumerator)
+textaudit,1858,uuid:038b393f-b6d7-4be4-aa8e-b591a9e0bc47,consent read in under 3 seconds
+durations,1861,uuid:42f38e82-22a4-438e-98fa-9d6b16a9bf3f,too short (fast enumerator)
+textaudit,1861,uuid:42f38e82-22a4-438e-98fa-9d6b16a9bf3f,consent read in under 3 seconds
+durations,1862,uuid:86d3b9bd-3529-469c-b871-f744ca40bcb4,too short (fast enumerator)
+textaudit,1862,uuid:86d3b9bd-3529-469c-b871-f744ca40bcb4,consent read in under 3 seconds
+durations,1865,uuid:af71bff3-83dd-4730-ab8c-7ce017bc1c8f,too short (fast enumerator)
+textaudit,1865,uuid:af71bff3-83dd-4730-ab8c-7ce017bc1c8f,consent read in under 3 seconds
+durations,1867,uuid:79a83d7a-8535-49e0-9de4-2aec4b3cc230,too short (fast enumerator)
+textaudit,1867,uuid:79a83d7a-8535-49e0-9de4-2aec4b3cc230,consent read in under 3 seconds
+durations,1868,uuid:23a242c0-4c42-4d3d-9a5d-d6911968e08b,too short (fast enumerator)
+textaudit,1868,uuid:23a242c0-4c42-4d3d-9a5d-d6911968e08b,consent read in under 3 seconds
+durations,1870,uuid:68d899a8-79a2-4f3d-8b83-254c0e31677b,too short (fast enumerator)
+textaudit,1870,uuid:68d899a8-79a2-4f3d-8b83-254c0e31677b,consent read in under 3 seconds
+durations,1871,uuid:35057464-a9fa-4ae6-9138-6b4d50f2dff7,too short (fast enumerator)
+textaudit,1871,uuid:35057464-a9fa-4ae6-9138-6b4d50f2dff7,consent read in under 3 seconds
+durations,1873,uuid:f3a9b72e-dd0c-4090-8142-ddd23785e92c,too short (fast enumerator)
+textaudit,1873,uuid:f3a9b72e-dd0c-4090-8142-ddd23785e92c,consent read in under 3 seconds
+durations,1877,uuid:94926fd2-2bf6-4844-8a48-cd3d2beaaddc,too short (fast enumerator)
+textaudit,1877,uuid:94926fd2-2bf6-4844-8a48-cd3d2beaaddc,consent read in under 3 seconds
+durations,1878,uuid:9609e3b0-3a37-4e88-8c15-7cae154475d9,too short (fast enumerator)
+textaudit,1878,uuid:9609e3b0-3a37-4e88-8c15-7cae154475d9,consent read in under 3 seconds
+durations,1157,uuid:8c7253cf-68ef-4a6f-883d-9307c088b903,too short
+durations,1689,uuid:b469c60f-bad0-423e-a86a-b95d0a49644b,too short
+durations,1246,uuid:9bf027aa-89b3-4fc3-8c9d-88a28cf69882,too short
+durations,1649,uuid:3ac1ad3a-6fbb-4418-973b-0a37d062ab51,too long
+durations,1075,uuid:61e7cc6e-290a-4689-aae8-6328e103e001,too long
+enumerators,,,enumerator 107 much faster than the others
+outliers,1044,uuid:89b95252-3aa6-4f8b-890a-2950716d2fef,hhsize = 22
+outliers,1646,uuid:ccc5c591-5d27-47cf-9479-f87613a9b230,n_nets = 18
+outliers,1528,uuid:6874aa72-6b79-4edc-8305-b336a5513c39,resp_age = 104
+consistency,1979,uuid:46550917-9da3-4ae0-bb23-94ad2e5cbf60,nets_slept_gt_hhsize
+consistency,1588,uuid:5c7eab41-69c5-4231-b551-dffbd595c2ee,nets_slept_gt_hhsize
+consistency,1479,uuid:08edee87-9a63-43ae-984c-a618a1b2f31e,u5_count_differs_from_roster
+consistency,1219,uuid:59ce561d-c757-4272-8b46-e5cd40454d99,u5_count_differs_from_roster
+consistency,1695,uuid:577826db-0036-408c-8171-bf1407388a50,u5_count_differs_from_roster
+consistency,1973,uuid:29060cc5-995a-44d8-bc35-03910d42fdcc,not_exactly_one_head
+consistency,1374,uuid:219e042d-0c95-442d-9091-ae759959ab98,not_exactly_one_head
+gps,1292,uuid:2d52c674-383f-4267-bfc4-5080fd7c1e3e,interview far from the sampled village
+gps,1257,uuid:648502d2-a010-48a1-9df1-2ab4188918ee,interview far from the sampled village
+gps,1577,uuid:97f0fe55-1fb1-45cd-81ca-d065fb564711,interview far from the sampled village

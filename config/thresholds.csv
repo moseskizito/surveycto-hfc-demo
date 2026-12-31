@@ -1,0 +1,7 @@
+name,value,description
+min_minutes,10,completed interviews shorter than this are flagged
+max_minutes,120,completed interviews longer than this are flagged
+enum_speed_ratio,0.5,enumerators whose mean interview length is below this share of the median are flagged
+outlier_sd,3,values more than this many standard deviations from the mean are flagged
+gps_max_km,5,interviews further than this from the sampled village are flagged
+consent_min_seconds,3,consent statements read faster than this are flagged

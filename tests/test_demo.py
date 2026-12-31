@@ -67,28 +67,26 @@ def test_thresholds_come_from_the_shared_config_file():
                  "gps_max_km": 5, "consent_min_seconds": 3}
 
 
-def test_form_converts_to_xform(tmp_path):
-    pyxform = pytest.importorskip("pyxform")
+@pytest.mark.parametrize("spec", ["survey", "backcheck"])
+def test_odk_forms_convert_without_errors_or_warnings(tmp_path, spec):
+    pytest.importorskip("pyxform")
     from pyxform.xls2xform import convert
-    from openpyxl import load_workbook
 
-    forms.write_form(tmp_path / "survey.xlsx", forms.SURVEY, forms.CHOICES, "t", "t")
-    wb = load_workbook(tmp_path / "survey.xlsx")
-    ws = wb["survey"]
-    # pyxform follows ODK conventions: 'label::English' headers, and no SurveyCTO-only 'text audit' type
-    for cell in ws[1]:
-        if cell.value and ":" in cell.value and "::" not in cell.value:
-            cell.value = cell.value.replace(":", "::", 1)
-    for row in range(ws.max_row, 1, -1):
-        if ws.cell(row, 1).value == "text audit":
-            ws.delete_rows(row)
-    for sheet in ("choices",):
-        for cell in wb[sheet][1]:
-            if cell.value and cell.value.startswith("label:") and "::" not in cell.value:
-                cell.value = cell.value.replace(":", "::", 1)
-    wb.save(tmp_path / "odk.xlsx")
+    survey, choices = (forms.SURVEY, forms.CHOICES) if spec == "survey" else (forms.BACKCHECK, forms.BC_CHOICES)
+    forms.write_form(tmp_path / "odk.xlsx", survey, choices, "t", "t", dialect="odk")
     result = convert(xlsform=str(tmp_path / "odk.xlsx"), validate=False)
-    assert "<h:html" in result.xform
+    assert result.warnings == []
+    assert "duration()" not in result.xform
+    if spec == "survey":
+        assert '<bind nodeset="/data/meta/audit" type="binary"/>' in result.xform
+
+
+def test_surveycto_form_keeps_its_own_field_types():
+    types = [row["type"] for row in forms.SURVEY]
+    assert "text audit" in types
+    assert any(row.get("calculation") == "duration()" for row in forms.SURVEY)
+    odk_types = [row["type"] for row in forms.odk_survey(forms.SURVEY)]
+    assert "text audit" not in odk_types and "audit" in odk_types
 
 
 def test_compare_script_accepts_matching_output_and_rejects_a_difference(tmp_path, monkeypatch):

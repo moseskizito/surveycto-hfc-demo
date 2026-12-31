@@ -1,7 +1,9 @@
-"""Build the SurveyCTO XLSForms (household survey and back-check) from the specs below.
+"""Build the XLSForms (household survey and back-check) from the specs below.
 
-Keeping the form as Python lists makes every change reviewable in a git diff; the .xlsx files are what
-you upload to SurveyCTO. Run from the repository root:  python form/build_forms.py
+Keeping the form as Python lists makes every change reviewable in a git diff. Each form is written twice:
+  vht_household_survey.xlsx, vht_backcheck.xlsx           for SurveyCTO
+  vht_household_survey_odk.xlsx, vht_backcheck_odk.xlsx   for ODK Central and KoboToolbox
+Run from the repository root:  python form/build_forms.py
 """
 from datetime import datetime
 from pathlib import Path
@@ -12,15 +14,17 @@ from openpyxl.styles import Font
 HERE = Path(__file__).resolve().parent
 LANGS = ["English", "Luganda", "French"]
 SURVEY_COLS = (["type", "name"] + [f"label:{l}" for l in LANGS] +
-               ["required", "relevance", "constraint", "constraint message:English", "calculation",
-                "appearance", "repeat_count"])
+               ["required", "relevance", "constraint"] + [f"constraint message:{l}" for l in LANGS] +
+               ["calculation", "appearance", "repeat_count"])
 
 
-def q(type_, name, en="", lg="", fr="", **kw):
-    """One survey row. Labels in English, Luganda, French; other columns as keyword arguments."""
+def q(type_, name, en="", lg="", fr="", constraint_msg=None, **kw):
+    """One survey row. Labels and constraint messages in English, Luganda and French; other columns as
+    keyword arguments."""
     row = {"type": type_, "name": name, "label:English": en, "label:Luganda": lg, "label:French": fr}
-    for k, v in kw.items():
-        row[k.replace("_msg", " message:English").replace("_", " ") if k.endswith("_msg") else k] = v
+    if constraint_msg:
+        row.update({f"constraint message:{l}": m for l, m in zip(LANGS, constraint_msg)})
+    row.update(kw)
     return row
 
 
@@ -39,7 +43,8 @@ SURVEY = [
     q("select_one enumerators", "enum_id", "Enumerator", "Omubuuzi", "Enquêteur", required="yes"),
     q("integer", "hhid", "Household ID (from the sample list)", "Ennamba y'amaka (okuva ku lukalala)",
       "Identifiant du ménage (liste d'échantillon)", required="yes",
-      constraint=". >= 1001 and . <= 1999", constraint_msg="Household IDs run from 1001 to 1999."),
+      constraint=". >= 1001 and . <= 1999", constraint_msg=("Household IDs run from 1001 to 1999.", "Ennamba z'amaka ziva ku 1001 okutuuka ku 1999.",
+                      "Les identifiants de ménage vont de 1001 à 1999.")),
     q("calculate", "hh_head_pre", calculation="pulldata('hh_preload', 'head_name', 'hhid', ${hhid})"),
     q("calculate", "village_pre", calculation="pulldata('hh_preload', 'village', 'hhid', ${hhid})"),
     q("select_one yesno", "confirm_hh",
@@ -56,10 +61,12 @@ SURVEY = [
 
     q("begin group", "interview", "Interview", "Okubuuza", "Entretien", relevance="${consent} = 1"),
     q("integer", "resp_age", "How old are you?", "Olina emyaka emeka?", "Quel âge avez-vous ?",
-      required="yes", constraint=". >= 18 and . <= 110", constraint_msg="Respondents must be 18 or older."),
+      required="yes", constraint=". >= 18 and . <= 110", constraint_msg=("Respondents must be 18 or older.", "Omuddamu alina okuba ow'emyaka 18 n'okusingawo.",
+                      "Le répondant doit avoir 18 ans ou plus.")),
     q("integer", "hhsize", "How many people live in this household?", "Abantu bameka ababeera mu maka gano?",
       "Combien de personnes vivent dans ce ménage ?", required="yes",
-      constraint=". >= 1 and . <= 30", constraint_msg="Enter a number from 1 to 30."),
+      constraint=". >= 1 and . <= 30", constraint_msg=("Enter a number from 1 to 30.", "Wandiika ennamba okuva ku 1 okutuuka ku 30.",
+                      "Saisissez un nombre entre 1 et 30.")),
     q("begin repeat", "roster", "Household member", "Ow'omu maka", "Membre du ménage", repeat_count="${hhsize}"),
     q("text", "member_name", "First name", "Erinnya erisooka", "Prénom", required="yes"),
     q("select_one sex", "member_sex", "Sex of ${member_name}", "Ekikula kya ${member_name}",
@@ -156,21 +163,53 @@ BC_CHOICES = ([ch for ch in CHOICES if ch["list_name"] in ("yesno", "roof")] +
               [c("backcheckers", b, f"Back-checker {b}", f"Omukebezi {b}", f"Contrôleur {b}") for b in (201, 202, 203)])
 
 
-def write_form(path, survey, choices, title, form_id):
+# ------------------------------------------------------------------ ODK / KoboToolbox version
+# SurveyCTO-only features that pyxform (ODK, KoboToolbox, XLSForm Online) rejects:
+#   'text audit' field  -> ODK's 'audit' metadata (the name must be 'audit'; it logs time spent on each question)
+#   duration() function -> not in ODK; work out interview length from the start and end times instead
+# ODK also writes language columns as 'label::English (en)' rather than SurveyCTO's 'label:English'.
+LANG_CODES = {"English": "en", "Luganda": "lg", "French": "fr"}
+
+
+def odk_survey(survey):
+    rows = []
+    for row in survey:
+        if row["type"] == "text audit":
+            rows.append({"type": "audit", "name": "audit"})
+        elif row.get("calculation") == "duration()":
+            continue
+        else:
+            rows.append(row)
+    return rows
+
+
+def odk_header(col):
+    for lang, code in LANG_CODES.items():
+        col = col.replace(f"label:{lang}", f"label::{lang} ({code})")
+        col = col.replace(f"constraint message:{lang}", f"constraint_message::{lang} ({code})")
+    return col
+
+
+def write_form(path, survey, choices, title, form_id, dialect="surveycto"):
+    """Write an XLSForm. dialect='surveycto' for SurveyCTO, 'odk' for ODK Central and KoboToolbox."""
+    rename = odk_header if dialect == "odk" else (lambda col: col)
+    if dialect == "odk":
+        survey = odk_survey(survey)
     wb = Workbook()
     ws = wb.active
     ws.title = "survey"
-    ws.append(SURVEY_COLS)
+    ws.append([rename(col) for col in SURVEY_COLS])
     for row in survey:
         ws.append([row.get(col, "") for col in SURVEY_COLS])
     ch = wb.create_sheet("choices")
     ch_cols = ["list_name", "name"] + [f"label:{l}" for l in LANGS]
-    ch.append(ch_cols)
+    ch.append([rename(col) for col in ch_cols])
     for row in choices:
         ch.append([row[col] for col in ch_cols])
     st = wb.create_sheet("settings")
     st.append(["form_title", "form_id", "version", "default_language"])
-    st.append([title, form_id, datetime(2026, 11, 1).strftime("%y%m%d%H%M"), "English"])
+    st.append([title, form_id, datetime(2026, 11, 1).strftime("%y%m%d%H%M"),
+               "English (en)" if dialect == "odk" else "English"])
     for sheet in (ws, ch, st):
         for cell in sheet[1]:
             cell.font = Font(bold=True)
@@ -207,4 +246,8 @@ if __name__ == "__main__":
     write_form(HERE / "vht_household_survey.xlsx", SURVEY, CHOICES, "VHT household survey (demo)", "vht_hh_demo")
     write_form(HERE / "vht_backcheck.xlsx", BACKCHECK, BC_CHOICES, "VHT household survey back-check (demo)",
                "vht_hh_demo_bc")
-    print("wrote form/vht_household_survey.xlsx, form/vht_backcheck.xlsx and docs/codebook.md")
+    write_form(HERE / "vht_household_survey_odk.xlsx", SURVEY, CHOICES, "VHT household survey (demo)",
+               "vht_hh_demo", dialect="odk")
+    write_form(HERE / "vht_backcheck_odk.xlsx", BACKCHECK, BC_CHOICES, "VHT household survey back-check (demo)",
+               "vht_hh_demo_bc", dialect="odk")
+    print("wrote the SurveyCTO forms, the ODK/KoboToolbox forms (*_odk.xlsx) and docs/codebook.md")

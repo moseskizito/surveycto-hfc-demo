@@ -72,19 +72,34 @@ python simulate/compare_output.py
 
 `pytest` checks that the simulation reproduces the committed data exactly, that the reference checks flag
 every planted problem, that `data/expected/` is up to date, that the R checks give the same results as the
-reference, that the comparison script catches a difference, and that the form converts to a valid XForm
-with pyxform.
+reference, that the comparison script catches a difference, and that the ODK versions of the forms convert
+with pyxform without errors or warnings.
 
-## Using the form in SurveyCTO
+## Using the form
 
-Upload `form/vht_household_survey.xlsx` and attach `form/hh_preload.csv` (the `pulldata()` calls read it as
-`hh_preload`). The back-check form is `form/vht_backcheck.xlsx`. Every field is listed in
-[`docs/codebook.md`](docs/codebook.md).
+Each form comes in two versions, built from the same spec in `form/build_forms.py`:
+
+| Platform | Household survey | Back-check |
+|---|---|---|
+| SurveyCTO | `form/vht_household_survey.xlsx` | `form/vht_backcheck.xlsx` |
+| ODK Central, KoboToolbox, XLSForm Online | `form/vht_household_survey_odk.xlsx` | `form/vht_backcheck_odk.xlsx` |
+
+The SurveyCTO version uses two SurveyCTO-only features, which is why ODK and KoboToolbox reject it with
+"Unknown question type 'text audit'". The ODK version swaps them:
+
+- the **text audit** becomes ODK's **audit** log, which also records time spent on each question
+  (KoboToolbox records it in KoboCollect, not in web forms);
+- the **`duration()`** calculation is dropped; ODK has no such function, so work out interview length from
+  the start and end times.
+
+In both cases, attach `form/hh_preload.csv` to the form: the `pulldata()` calls read it as `hh_preload`.
+The data, the simulated exports and the R checks follow the SurveyCTO export format. Every field is listed
+in [`docs/codebook.md`](docs/codebook.md).
 
 ## Layout
 
 ```text
-form/        build_forms.py (the form as code), the two XLSForms, hh_preload.csv
+form/        build_forms.py (the forms as code), SurveyCTO and ODK XLSForms, hh_preload.csv
 simulate/    simulate.py, reference_checks.py, compare_output.py
 data/raw/    SurveyCTO-style exports and media/TA_*.csv text audits
 data/        planted_issues.csv and expected/ (reference results)
